@@ -8,22 +8,17 @@ This file records **who built what**, and **how the team works** on this reposit
 
 | Member | GitHub | Focus |
 | --- | --- | --- |
-| Raahul | [Raahul1237](https://github.com/Raahul1237) | Team lead: architecture, end-to-end pipeline, Day 2 intelligence (correlation, prediction, Advisor), integration |
+| Raahul | [Raahul1237](https://github.com/Raahul1237) | Architecture, Day 2 intelligence (correlation, prediction, Advisor), integration |
 | Ravi Raj Choubey | [RaviRajChoubey](https://github.com/RaviRajChoubey) | Log ingestion, templates, anomaly analysis and evidence verification (Day 1) |
 | Sukriti Chawla | [sukritichawla](https://github.com/sukritichawla) | Anomaly detection, incident correlation, time-to-failure forecasting |
 | Kartikey | [05kartikey](https://github.com/05kartikey) | Pipeline integration, testing, dashboard UI, cross-dataset reliability |
 
-### Raahul – Team lead, architecture and integration
-- **Leadership:** planned the project and split the work across the team, owned the repository and the `main` branch, and reviewed, tested and merged every teammate's contribution so that nothing broke the pipeline.
-- **System architecture:** designed the end-to-end design of 12 agents, the shared-state data contract (`agents/schema.py`), the LangGraph supervisor with fail-safe agents and the agent trace (`trace.json`).
-- **Universal parsing and metrics:** a Parser that detects any log format by itself (tested on 16 Loghub datasets), mines Drain3 templates and extracts IDs and metrics; a Metrics agent with per-minute windows, rolling 60-minute baselines, z-scores and VM lifecycle profiles.
-- **Anomaly detection and validation:** combined time-window and Isolation Forest detection, with validation that uses labels only after detection. All 4 labelled VM failures were caught, with 1 false alarm (F1 0.89).
-- **Incident intelligence:** an explainable 0–100 severity with a point breakdown, incident status, confidence, and an OpenStack-aware playbook with next best actions and typical recovery times.
-- **Correlation and root cause:** incidents across services (16 incidents, 13 spanning two services), linked through request and VM IDs, with a timeline, origin service, root-cause candidate, error codes, recurring problems (4), context enrichment and impact. Integrated Sukriti's pairwise correlation score.
-- **Failure prediction:** risk per VM from its first 12 events, so all 4 failures were flagged High early; forecasts, resource saturation and a risk score per service.
-- **Advisor agent:** prioritised recommendations (P1/P2/P3) with human approval for risky actions, cautions, expected benefit and expected recovery; question answering with LLM tool calling (Groq, 10 tools, up to 5 steps) with fallbacks to rule-based answers.
-- **Trust and safety:** an Evidence Verification agent that checks every generated sentence against the facts (33 of 33 statements verified), and the observed / correlated / possible / predicted split of every explanation.
-- **Dashboard, quality and documentation:** the 12-tab Streamlit dashboard, a 27-check readiness test and regression checks across datasets, the README with architecture diagrams, and this guide.
+### Raahul – Architecture, Day 2 intelligence and integration
+- **Architecture:** designed the 12-agent pipeline, the shared-state data contract (`agents/schema.py`) and the fail-safe LangGraph supervisor with its agent trace.
+- **Parsing and detection:** a universal Parser (automatic format detection, Drain3 templates), the Metrics agent (rolling baselines, z-scores, VM profiles), and anomaly detection with label-free validation. All 4 VM failures were caught (F1 0.89).
+- **Incidents and correlation:** explainable severity, status and confidence; incidents across services with a timeline, root-cause candidate and recurring problems.
+- **Prediction and Advisor:** failure risk from each VM's first 12 events (4 of 4 failures flagged early); prioritised recommendations with human approval, and LLM tool calling (Groq, 10 tools).
+- **Trust and integration:** Evidence Verification of every generated sentence (33 of 33 verified); merged and tested the team's work, and built the dashboard and documentation.
 
 ### Ravi Raj Choubey – Ingestion and Day 1 agents
 - **Log ingestion and template engine:** parsed raw BGL logs from Loghub with Python and pandas, mined repeated log patterns with Drain3, and stored structured logs in Parquet and DuckDB for the other modules.
@@ -51,7 +46,7 @@ flowchart LR
     B["Create a branch<br/>feature/short-name"] --> C[Code + tests]
     C --> T["Run locally:<br/>check_day1.py · tests · dashboard"]
     T --> PR[Open a pull request]
-    PR --> R["Lead reviews and runs<br/>all datasets"]
+    PR --> R["Reviewer runs<br/>all datasets"]
     R -->|passes| M[(main)]
     R -->|fails| C
 ```
@@ -74,7 +69,7 @@ flowchart LR
    python run_pipeline.py data/raw/loghub-repo/HDFS/HDFS_2k.log
    ```
 4. Push your branch and open a pull request. Describe what changed, why, and what you tested.
-5. The lead reviews the change, runs it on all datasets, and merges it into `main`.
+5. A reviewer checks the change, runs it on all datasets, and merges it into `main`.
 
 ---
 
