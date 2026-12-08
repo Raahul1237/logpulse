@@ -6,26 +6,36 @@ This file records **who built what**, and **how the team works** on this reposit
 
 ## Team contributions
 
-| Member | Role | Main contributions |
+| Member | GitHub | Focus |
 | --- | --- | --- |
-| Raahul ([Raahul1237](https://github.com/Raahul1237)) | Team lead · integration | Overall architecture and agent pipeline; LangGraph supervisor with fail-safe agents and trace; Parser, Metrics, Anomaly and Validation agents; Correlation, Prediction and Advisor agents; Evidence Verification; Streamlit dashboard; merging and verifying all team code; repository and releases |
-| Ravi Raj Choubey ([RaviRajChoubey](https://github.com/RaviRajChoubey)) | Second prototype (LogPulse2) | Pattern, Trend, Incident and Evidence Verification agent ideas, adapted into the main pipeline |
-| Teammate (correlation) | Correlation scoring | Pairwise relation score between findings (time, services, event types, error codes, shared evidence); UTF-8 file handling for Windows |
-| Teammate (Person 3) | Advisor safety | Human-approval flags and cautions for risky actions, expected benefit, observed / correlated / possible / predicted explanation split, hosts and evidence questions |
-| Kartikey ([05kartikey](https://github.com/05kartikey)) | Person 4 · orchestration and UI | Day 2 orchestration, extra fixtures and tests, dashboard filters and risk charts, fix for the Pattern agent on datasets with no new warning/error types |
+| Raahul | [Raahul1237](https://github.com/Raahul1237) | Team lead: architecture, core agents, Day 2 intelligence, integration |
+| Ravi Raj Choubey | [RaviRajChoubey](https://github.com/RaviRajChoubey) | Log ingestion, templates, anomaly analysis and evidence verification (Day 1) |
+| Sukriti Chawla | [sukritichawla](https://github.com/sukritichawla) | Anomaly detection, incident correlation, time-to-failure forecasting |
+| Kartikey | [05kartikey](https://github.com/05kartikey) | Pipeline integration, testing, dashboard UI, cross-dataset reliability |
 
-> Every merged contribution was tested on the full pipeline before it went to `main`.
+### Raahul – Team lead and integration
+- **Architecture:** designed the 12-agent pipeline, the shared-state data contract (`agents/schema.py`) and the fail-safe supervisor with its agent trace.
+- **Parsing and metrics:** universal Parser (automatic format detection, Drain3 templates, ID and metric extraction) and the Metrics agent (per-minute windows, rolling baselines, z-scores, VM profiles).
+- **Day 2 intelligence:** Incident agent (explainable severity, status, confidence, playbook), Correlation agent (incidents, timeline, root-cause candidate, recurring problems, enrichment, impact), Prediction agent (early-event failure risk, service risk) and the Advisor agent (prioritised recommendations, human approval, Groq tool calling with 10 tools).
+- **Trust:** Evidence Verification of all generated text, and validation without label leakage.
+- **Integration:** merged and verified every teammate's work into `main`, wrote the dashboard and the documentation, and manages the repository.
 
-### How the work was split
+### Ravi Raj Choubey – Ingestion and Day 1 agents
+- **Log ingestion and template engine:** parsed raw BGL logs from Loghub with Python and pandas, mined repeated log patterns with Drain3, and stored structured logs in Parquet and DuckDB for the other modules.
+- **Day 1 agents (second prototype, LogPulse2):** Ingestion, Pattern Analysis, Log Analysis, Anomaly Analysis (explanation, severity, confidence, incident status, recommended action) and Evidence Verification (checks that log IDs and claims are supported by real log records, and removes unsupported ones). These ideas were adapted into the main pipeline's Pattern, Trend, Incident and Verification agents.
 
-```mermaid
-flowchart LR
-    L["Lead: architecture,<br/>supervisor, core agents,<br/>integration"] --> M[(main)]
-    P2["LogPulse2 prototype:<br/>pattern, trend,<br/>incident, verify ideas"] --> L
-    C["Correlation teammate:<br/>pairwise score, UTF-8"] --> L
-    A["Person 3:<br/>advisor safety and<br/>explanations"] --> L
-    K["Person 4:<br/>orchestration, tests,<br/>dashboard UI, fixes"] --> L
-```
+### Sukriti Chawla – Anomaly detection, correlation and forecasting
+- **Anomaly detection:** rolling z-score detection with minimum-jump and persistence checks, plus an Isolation Forest for multi-metric anomalies with blip filtering.
+- **Correlation engine:** weighted pairwise score (time, services, templates, error codes, shared evidence) with evidence-aware weight normalisation, graph-based grouping (connected components), recurring-problem detection and explainable scores. Tested on OpenStack, HDFS and BGL.
+- **Time-to-failure forecasting:** linear-regression threshold forecasts with R² reliability filtering, minimum slope and bounded ETA over a 6-hour horizon.
+- **Dashboard:** Altair forecast charts (history, projection, thresholds, crossing time) and metric health indicators.
+- **Windows support:** UTF-8 file handling.
+
+### Kartikey – Integration, testing and dashboard
+- **Pipeline integration:** connected the agents into the shared-state LangGraph pipeline with fail-safe error isolation, and clean dataset switching and caching.
+- **Testing:** Day 2 mock fixtures and integration tests, so the team could develop in parallel.
+- **Dashboard:** service and source filters, KPI summaries, risk and correlation charts, evidence-verification status and one-click Advisor questions.
+- **Reliability:** verified all 12 agents and the dashboard on 16 Loghub datasets, fixed the Pattern agent for datasets with no new warning/error types, and sped up the pipeline and dashboard with identical outputs.
 
 ---
 
