@@ -8,12 +8,12 @@ This file records **who built what**, and **how the team works** on this reposit
 
 | Member | GitHub | Focus |
 | --- | --- | --- |
-| Raahul | [Raahul1237](https://github.com/Raahul1237) | Architecture, Day 2 intelligence (correlation, prediction, Advisor), integration |
+| Raahul | [Raahul1237](https://github.com/Raahul1237) | Architecture, Day 1 (parsing, metrics, anomaly detection) and Day 2 (correlation, prediction, Advisor), integration |
 | Ravi Raj Choubey | [RaviRajChoubey](https://github.com/RaviRajChoubey) | Log ingestion, templates, anomaly analysis and evidence verification (Day 1) |
 | Sukriti Chawla | [sukritichawla](https://github.com/sukritichawla) | Anomaly detection, incident correlation, time-to-failure forecasting |
 | Kartikey | [05kartikey](https://github.com/05kartikey) | Pipeline integration, testing, dashboard UI, cross-dataset reliability |
 
-### Raahul – Architecture, Day 2 intelligence and integration
+### Raahul – Architecture, Day 1 and Day 2 agents, integration
 - **Architecture:** designed the 12-agent pipeline, the shared-state data contract (`agents/schema.py`) and the fail-safe LangGraph supervisor with its agent trace.
 - **Parsing and metrics:** a universal Parser (automatic format detection, Drain3 templates) and the Metrics agent (rolling baselines, z-scores, VM profiles).
 - **Anomaly detection:** the Anomaly agent, which combines z-score spikes per service with an Isolation Forest trained only on normal runs; each anomaly comes with a reason and evidence lines. All 4 VM failures were caught (F1 0.89), validated without label leakage.
