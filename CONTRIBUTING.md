@@ -15,9 +15,11 @@ This file records **who built what**, and **how the team works** on this reposit
 
 ### Raahul – Architecture, Day 2 intelligence and integration
 - **Architecture:** designed the 12-agent pipeline, the shared-state data contract (`agents/schema.py`) and the fail-safe LangGraph supervisor with its agent trace.
-- **Parsing and detection:** a universal Parser (automatic format detection, Drain3 templates), the Metrics agent (rolling baselines, z-scores, VM profiles), and anomaly detection with label-free validation. All 4 VM failures were caught (F1 0.89).
+- **Parsing and metrics:** a universal Parser (automatic format detection, Drain3 templates) and the Metrics agent (rolling baselines, z-scores, VM profiles).
+- **Anomaly detection:** the Anomaly agent, which combines z-score spikes per service with an Isolation Forest trained only on normal runs; each anomaly comes with a reason and evidence lines. All 4 VM failures were caught (F1 0.89), validated without label leakage.
 - **Incidents and correlation:** explainable severity, status and confidence; incidents across services with a timeline, root-cause candidate and recurring problems.
 - **Prediction and Advisor:** failure risk from each VM's first 12 events (4 of 4 failures flagged early); prioritised recommendations with human approval, and LLM tool calling (Groq, 10 tools).
+- **LLM and API integration:** integrated the Groq and Gemini APIs (Groq first, Gemini fallback, offline mode without keys), with secure API-key handling through `.env` and python-dotenv.
 - **Trust and integration:** Evidence Verification of every generated sentence (33 of 33 verified); merged and tested the team's work, and built the dashboard and documentation.
 
 ### Ravi Raj Choubey – Ingestion and Day 1 agents
