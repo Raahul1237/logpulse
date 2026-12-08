@@ -8,23 +8,25 @@ This file records **who built what**, and **how the team works** on this reposit
 
 | Member | GitHub | Focus |
 | --- | --- | --- |
-| Raahul | [Raahul1237](https://github.com/Raahul1237) | Architecture, Day 1 (parsing, metrics, anomaly detection) and Day 2 (correlation, prediction, Advisor), integration |
-| Ravi Raj Choubey | [RaviRajChoubey](https://github.com/RaviRajChoubey) | Log ingestion, templates, anomaly analysis and evidence verification (Day 1) |
+| Raahul | [Raahul1237](https://github.com/Raahul1237) | Architecture, Day 1 (parsing, metrics, log analysis, anomaly detection) and Day 2 (correlation, prediction, Advisor), integration |
+| Ravi Raj Choubey | [RaviRajChoubey](https://github.com/RaviRajChoubey) | Day 1 (log ingestion, templates, pattern analysis) and Day 2 (anomaly analysis, evidence verification) |
 | Sukriti Chawla | [sukritichawla](https://github.com/sukritichawla) | Anomaly detection, incident correlation, time-to-failure forecasting |
 | Kartikey | [05kartikey](https://github.com/05kartikey) | Pipeline integration, testing, dashboard UI, cross-dataset reliability |
 
 ### Raahul – Architecture, Day 1 and Day 2 agents, integration
 - **Architecture:** designed the 12-agent pipeline, the shared-state data contract (`agents/schema.py`) and the fail-safe LangGraph supervisor with its agent trace.
 - **Parsing and metrics:** a universal Parser (automatic format detection, Drain3 templates) and the Metrics agent (rolling baselines, z-scores, VM profiles).
+- **Log analysis:** the Log Analysis agent, which writes a health report: an overall verdict (Healthy to Critical), the status of each service, key findings and early warnings.
 - **Anomaly detection:** the Anomaly agent, which combines z-score spikes per service with an Isolation Forest trained only on normal runs; each anomaly comes with a reason and evidence lines. All 4 VM failures were caught (F1 0.89), validated without label leakage.
 - **Incidents and correlation:** explainable severity, status and confidence; incidents across services with a timeline, root-cause candidate and recurring problems.
 - **Prediction and Advisor:** failure risk from each VM's first 12 events (4 of 4 failures flagged early); prioritised recommendations with human approval, and LLM tool calling (Groq, 10 tools).
 - **LLM and API integration:** integrated the Groq and Gemini APIs (Groq first, Gemini fallback, offline mode without keys), with secure API-key handling through `.env` and python-dotenv.
 - **Trust and integration:** Evidence Verification of every generated sentence (33 of 33 verified); merged and tested the team's work, and built the dashboard and documentation.
 
-### Ravi Raj Choubey – Ingestion and Day 1 agents
+### Ravi Raj Choubey – Ingestion, Day 1 and Day 2 agents
 - **Log ingestion and template engine:** parsed raw BGL logs from Loghub with Python and pandas, mined repeated log patterns with Drain3, and stored structured logs in Parquet and DuckDB for the other modules.
-- **Day 1 agents (second prototype, LogPulse2):** Ingestion, Pattern Analysis, Log Analysis, Anomaly Analysis (explanation, severity, confidence, incident status, recommended action) and Evidence Verification (checks that log IDs and claims are supported by real log records, and removes unsupported ones). These ideas were adapted into the main pipeline's Pattern, Trend, Incident and Verification agents.
+- **Day 1 agents (second prototype, LogPulse2):** Ingestion, Pattern Analysis and Log Analysis agents.
+- **Day 2 agents:** the Anomaly Analysis agent (incident intelligence: explanation, severity, confidence, incident status and recommended action) and the Evidence Verification agent (checks that log IDs and claims are backed by real log records, and removes unsupported ones). Adapted into the main pipeline's Incident and Evidence Verification agents.
 
 ### Sukriti Chawla – Anomaly detection, correlation and forecasting
 - **Anomaly detection:** rolling z-score detection with minimum-jump and persistence checks, plus an Isolation Forest for multi-metric anomalies with blip filtering.
